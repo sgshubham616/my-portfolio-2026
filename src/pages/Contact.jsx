@@ -1,7 +1,6 @@
 
 import { useState } from 'react'
 import { FaAddressCard } from 'react-icons/fa'
-import emailjs from '@emailjs/browser'
 
 function Contact() {
   const emailAddress = 'shubham.gautam616@gmail.com'
@@ -30,17 +29,22 @@ function Contact() {
     setStatus('')
 
     try {
-      await emailjs.send(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+      const response = await fetch(
+        'http://localhost:5000/api/contact',
         {
-          name: form.name,
-          email: form.email,
-          subject: form.subject,
-          message: form.message,
-        },
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(form),
+        }
       )
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.message || 'Failed to send message')
+      }
 
       setStatus('success')
 
@@ -52,7 +56,7 @@ function Contact() {
       })
 
     } catch (error) {
-      console.error('EmailJS Error:', error)
+      console.error('Contact Form Error:', error)
       setStatus('error')
 
     } finally {
@@ -145,10 +149,7 @@ function Contact() {
           <section className="contact-form-wrapper">
             <h2>Send a Message</h2>
 
-            <form
-              onSubmit={handleSubmit}
-              className="contact-form"
-            >
+            <form onSubmit={handleSubmit} className="contact-form">
 
               <div className="form-group">
                 <label htmlFor="name">Your Name</label>
