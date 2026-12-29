@@ -16,6 +16,7 @@ function Home() {
   const projects = [
     {
       number: '01',
+      image: '/project-1.png',
       name: 'Personal Portfolio',
       category: 'Web Development',
       description:
@@ -24,6 +25,7 @@ function Home() {
     },
     {
       number: '02',
+      image: '/project-2.png',
       name: 'Task Manager',
       category: 'Frontend Development',
       description:
@@ -32,6 +34,7 @@ function Home() {
     },
     {
       number: '03',
+      image: '/project-3.png',
       name: 'Tokma',
       category: 'Mobile Development',
       description:
@@ -168,7 +171,10 @@ function Home() {
             {projects.map((project) => (
               <article className="project-card" key={project.number}>
                 <div className="project-image project-placeholder">
-                  <span>{project.number}</span>
+                   <img
+  src={project.image}
+  alt={`${project.title} project preview`}
+/>
                 </div>
 
                 <div className="project-info">

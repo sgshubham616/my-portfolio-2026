@@ -1,7 +1,11 @@
 
 import { useState } from 'react'
+import { FaAddressCard } from 'react-icons/fa'
+import emailjs from '@emailjs/browser'
 
 function Contact() {
+  const emailAddress = 'shubham.gautam616@gmail.com'
+
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -9,8 +13,8 @@ function Contact() {
     message: '',
   })
 
-  // Replace this with your actual email address.
-  const emailAddress = 'shubham.gautam616@gmail.com'
+  const [sending, setSending] = useState(false)
+  const [status, setStatus] = useState('')
 
   const handleChange = (event) => {
     setForm({
@@ -19,16 +23,41 @@ function Contact() {
     })
   }
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
 
-    const subject = encodeURIComponent(form.subject)
-    const body = encodeURIComponent(
-      `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`
-    )
+    setSending(true)
+    setStatus('')
 
-    window.location.href =
-      `mailto:${emailAddress}?subject=${subject}&body=${body}`
+    try {
+      await emailjs.send(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        {
+          name: form.name,
+          email: form.email,
+          subject: form.subject,
+          message: form.message,
+        },
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+      )
+
+      setStatus('success')
+
+      setForm({
+        name: '',
+        email: '',
+        subject: '',
+        message: '',
+      })
+
+    } catch (error) {
+      console.error('EmailJS Error:', error)
+      setStatus('error')
+
+    } finally {
+      setSending(false)
+    }
   }
 
   return (
@@ -38,6 +67,7 @@ function Contact() {
         <div className="inner-page-header">
           <p className="section-label">GET IN TOUCH</p>
           <h1 className="section-title">Let's Talk</h1>
+
           <p className="section-description">
             Have an opportunity, a project idea or simply want to connect?
             Feel free to send me a message.
@@ -46,14 +76,14 @@ function Contact() {
 
         <div className="contact-layout">
 
-          {/* Contact information */}
+          {/* Contact Information */}
           <section className="contact-information">
             <p className="section-label">CONTACT DETAILS</p>
             <h2>Let's connect.</h2>
 
             <p className="contact-intro">
-              I'm open to connecting with developers, exploring
-              opportunities and discussing interesting projects.
+              I'm open to connecting with developers, exploring opportunities
+              and discussing interesting projects.
             </p>
 
             <div className="contact-detail">
@@ -89,17 +119,37 @@ function Contact() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  linkedin/in/shubham-gautam616
+                  linkedin.com/in/shubham-gautam616
+                </a>
+              </div>
+            </div>
+
+            <div className="contact-detail">
+              <span className="contact-icon">
+                <FaAddressCard />
+              </span>
+              <div>
+                <h3>Digital Card</h3>
+                <a
+                  href="https://shubhamg.com.np/card"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Click to view Digital Card
                 </a>
               </div>
             </div>
           </section>
 
-          {/* Contact form */}
+          {/* Contact Form */}
           <section className="contact-form-wrapper">
             <h2>Send a Message</h2>
 
-            <form onSubmit={handleSubmit} className="contact-form">
+            <form
+              onSubmit={handleSubmit}
+              className="contact-form"
+            >
+
               <div className="form-group">
                 <label htmlFor="name">Your Name</label>
                 <input
@@ -152,14 +202,26 @@ function Contact() {
                 />
               </div>
 
-              <button type="submit" className="button">
-                Send Message
+              <button
+                type="submit"
+                className="button"
+                disabled={sending}
+              >
+                {sending ? 'Sending...' : 'Send Message'}
               </button>
 
-              <p className="form-note">
-                This will open your default email application to send
-                the message.
-              </p>
+              {status === 'success' && (
+                <p className="form-success">
+                  Message sent successfully! Thank you for reaching out.
+                </p>
+              )}
+
+              {status === 'error' && (
+                <p className="form-error">
+                  Failed to send your message. Please try again.
+                </p>
+              )}
+
             </form>
           </section>
 

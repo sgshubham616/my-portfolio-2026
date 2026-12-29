@@ -1104,3 +1104,21 @@ img {
 .project-card:hover .project-image img {
   transform: scale(1.04);
 }
+/* Contact Form Feedback */
+
+.form-success {
+  color: #25834a;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.form-error {
+  color: #d43d3d;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.contact-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
