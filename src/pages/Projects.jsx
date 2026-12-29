@@ -1,6 +1,7 @@
 
 import { useState } from 'react'
 
+
 function Projects() {
   const [activeFilter, setActiveFilter] = useState('All')
 
@@ -14,6 +15,7 @@ function Projects() {
   const projects = [
     {
       id: 1,
+      image: '/project-1.png',
       number: '01',
       title: 'Personal Portfolio',
       category: 'Web Development',
@@ -24,6 +26,7 @@ function Projects() {
     },
     {
       id: 2,
+      image: '/project-2.png',
       number: '02',
       title: 'Task Manager',
       category: 'Learning Projects',
@@ -34,6 +37,7 @@ function Projects() {
     },
     {
       id: 3,
+      image: '/project-3.png',
       number: '03',
       title: 'Tokma',
       category: 'Mobile Development',
@@ -83,7 +87,10 @@ function Projects() {
           {filteredProjects.map((project) => (
             <article className="project-card" key={project.id}>
               <div className="project-image">
-                <span>{project.number}</span>
+                <img
+  src={project.image}
+  alt={`${project.title} project preview`}
+/>
               </div>
 
               <div className="project-info">

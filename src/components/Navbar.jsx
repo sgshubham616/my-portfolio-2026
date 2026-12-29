@@ -13,6 +13,7 @@ function Navbar() {
     { name: 'Projects', path: '/projects' },
     { name: 'Experience', path: '/experience' },
     { name: 'Contact', path: '/contact' },
+    { name: 'Card', path: '/card'},
   ]
 
   return (

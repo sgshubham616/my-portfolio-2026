@@ -1,0 +1,324 @@
+
+/* Main Page */
+.card-page {
+  min-height: 100vh;
+  width: 100%;
+  padding: 50px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #f5f3ee;
+  font-family: 'DM Sans', sans-serif;
+  box-sizing: border-box;
+}
+
+/* Digital Card */
+.digital-card {
+  width: 100%;
+  max-width: 460px;
+  padding: clamp(20px, 5vw, 32px);
+  background: #fff;
+  border: 1px solid #e9e6df;
+  border-radius: 18px;
+  box-shadow: 0 18px 55px rgba(35, 32, 27, 0.09);
+  box-sizing: border-box;
+}
+
+/* Header */
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 35px;
+}
+
+.card-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  font-weight: 700;
+  color: #252525;
+}
+
+.card-brand span {
+  color: #e66b35;
+}
+
+.card-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #8a867f;
+  text-align: right;
+}
+
+/* Profile */
+.card-profile {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.card-photo {
+  width: 105px;
+  height: 120px;
+  flex-shrink: 0;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 10px;
+}
+
+.card-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #8a867f;
+}
+
+.card-profile h1 {
+  margin: 7px 0;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(21px, 5vw, 27px);
+  line-height: 1.2;
+  color: #252525;
+}
+
+.card-role {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #77736d;
+}
+
+/* Divider */
+.card-divider {
+  height: 1px;
+  margin: 28px 0;
+  background: #e9e6df;
+}
+
+/* Contact Section */
+.card-contact-heading {
+  margin-bottom: 15px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #8a867f;
+}
+
+.card-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  padding: 11px 8px;
+  border-radius: 8px;
+  color: #252525;
+  text-decoration: none;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+  transition: background 0.2s ease;
+}
+
+.card-contact-item:hover {
+  background: #f8f7f4;
+}
+
+.card-contact-item > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.card-contact-item small {
+  display: block;
+  margin-bottom: 3px;
+  color: #8a867f;
+  font-size: 11px;
+}
+
+/* Contact Icons */
+.contact-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 19px;
+}
+
+.email-icon {
+  color: #e66b35;
+  background: #f8eee8;
+}
+
+.phone-icon {
+  color: #16a36a;
+  background: #eaf8ef;
+}
+
+.whatsapp-icon {
+  color: #25D366;
+  background: #eaf8ef;
+}
+
+.facebook-icon {
+  color: #1877F2;
+  background: #edf3ff;
+}
+
+.linkedin-icon {
+  color: #0A66C2;
+  background: #eaf3fc;
+}
+
+.github-icon {
+  color: #24292f;
+  background: #eeeeef;
+}
+
+.website-icon {
+  color: #e66b35;
+  background: #f8eee8;
+}
+
+/* Save Contact Button */
+.save-contact-button {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 24px;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: #e66b35;
+  color: white;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.save-contact-button:hover {
+  background: #c95728;
+}
+
+/* Footer */
+.card-footer-text {
+  margin: 18px 0 0;
+  text-align: center;
+  color: #8a867f;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.back-to-portfolio {
+  margin-top: 25px;
+  color: #77736d;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.back-to-portfolio:hover {
+  color: #e66b35;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .card-page {
+    padding: 35px 18px;
+  }
+
+  .digital-card {
+    max-width: 430px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .card-page {
+    padding: 22px 12px;
+    justify-content: flex-start;
+  }
+
+  .digital-card {
+    max-width: 100%;
+    padding: 22px 18px;
+    border-radius: 14px;
+  }
+
+  .card-top {
+    margin-bottom: 26px;
+  }
+
+  .card-label {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .card-profile {
+    gap: 14px;
+  }
+
+  .card-photo {
+    width: 85px;
+    height: 105px;
+  }
+
+  .card-profile h1 {
+    font-size: 22px;
+  }
+
+  .card-role {
+    font-size: 12px;
+  }
+
+  .card-divider {
+    margin: 22px 0;
+  }
+
+  .card-contact-item {
+    gap: 11px;
+    padding: 10px 5px;
+    font-size: 12px;
+  }
+
+  .contact-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 17px;
+  }
+}
+
+/* Very Small Phones */
+@media (max-width: 360px) {
+  .digital-card {
+    padding: 18px 14px;
+  }
+
+  .card-photo {
+    width: 72px;
+    height: 90px;
+  }
+
+  .card-profile h1 {
+    font-size: 19px;
+  }
+
+  .card-role {
+    font-size: 11px;
+  }
+
+  .card-contact-item {
+    font-size: 11px;
+  }
+}
